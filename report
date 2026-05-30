@@ -1,0 +1,380 @@
+# WEB APPLICATION VULNERABILITY ASSESSMENT AND INCIDENT RESPONSE SIMULATION USING DVWA
+
+## Executive Summary
+
+This project focuses on performing a web application security assessment on Damn Vulnerable Web Application (DVWA) in a controlled laboratory environment. The objective was to identify common web application vulnerabilities, analyze attack evidence through server logs, and simulate an incident response process. Various security tools including Nmap, Hydra, Nikto, Apache Logs, and DVWA were used to perform reconnaissance, vulnerability assessment, exploitation, and log analysis. The assessment successfully identified SQL Injection, Brute Force Authentication Weaknesses, Cross-Site Scripting (XSS), and Information Disclosure issues. Appropriate mitigation strategies were proposed to improve the security posture of the application.
+
+---
+
+# 1. Introduction
+
+Web applications are frequently targeted by attackers because they often contain vulnerabilities that can be exploited to gain unauthorized access to sensitive information. Organizations perform regular security assessments to identify and remediate vulnerabilities before they can be exploited.
+
+This project demonstrates the process of conducting a security assessment on DVWA, a purposely vulnerable web application designed for educational purposes. The project also includes an incident response simulation to demonstrate how security teams detect, analyze, contain, and recover from security incidents.
+
+---
+
+# 2. Project Objective
+
+The objectives of this project are:
+
+* To perform a vulnerability assessment on a web application.
+* To identify common web application vulnerabilities.
+* To analyze attack evidence using server logs.
+* To simulate an incident response process.
+* To recommend security controls and mitigation strategies.
+* To gain practical experience with cybersecurity assessment tools.
+
+---
+
+# 3. Scope of the Project
+
+The scope of this project includes:
+
+* Assessment of DVWA in a controlled laboratory environment.
+* Vulnerability scanning and enumeration.
+* SQL Injection testing.
+* Brute Force attack simulation.
+* Cross-Site Scripting (XSS) testing.
+* Log analysis and incident response simulation.
+
+Out of Scope:
+
+* Real-world systems.
+* Unauthorized penetration testing.
+* Production environments.
+
+---
+
+# 4. Tools Used
+
+The following tools were used during the assessment:
+
+1. Kali Linux
+2. DVWA (Damn Vulnerable Web Application)
+3. Nmap
+4. Hydra
+5. Nikto
+6. Apache Web Server Logs
+7. MariaDB
+8. Firefox Browser
+
+---
+
+# 5. System Architecture
+
+The assessment environment consisted of a Kali Linux machine hosting DVWA and related services.
+
+Architecture:
+
+Kali Linux
+↓
+DVWA Web Application
+↓
+Apache Web Server
+↓
+MariaDB Database
+↓
+Apache Access Logs
+
+[Insert Architecture Diagram Screenshot Here]
+
+---
+
+# 6. Methodology
+
+The assessment followed the following phases:
+
+## Phase 1: Environment Setup
+
+DVWA was installed and configured on Kali Linux. Apache and MariaDB services were configured to support the application.
+
+Activities:
+
+* Installation of DVWA
+* Configuration of MariaDB
+* Verification of Apache service
+* Application testing
+
+---
+
+## Phase 2: Reconnaissance
+
+The reconnaissance phase involved identifying active services running on the target.
+
+Tool Used:
+
+* Nmap
+
+Command:
+
+nmap -sV 192.168.64.4
+
+Result:
+The scan identified Apache HTTP Server running on TCP Port 80.
+
+[Insert Nmap Screenshot Here]
+
+---
+
+## Phase 3: Vulnerability Assessment
+
+The application was tested for multiple web vulnerabilities.
+
+Activities:
+
+* SQL Injection Testing
+* Brute Force Attack Simulation
+* Cross-Site Scripting Testing
+* Information Disclosure Analysis
+
+---
+
+## Phase 4: Log Analysis
+
+Apache access logs were monitored to observe attack activities.
+
+Command:
+
+sudo tail -f /var/log/apache2/access.log
+
+The logs provided evidence of malicious requests and attack attempts.
+
+[Insert Log Screenshot Here]
+
+---
+
+# 7. Findings
+
+## Finding 1: SQL Injection
+
+Severity: High
+
+Description:
+
+The application was vulnerable to SQL Injection attacks. By manipulating user input, unauthorized database records could be accessed.
+
+Payload Used:
+
+1' OR '1'='1
+
+Impact:
+
+* Unauthorized database access
+* Information disclosure
+* Authentication bypass
+* Potential database compromise
+
+Evidence:
+
+[Insert SQL Injection Screenshot Here]
+
+Mitigation:
+
+* Use prepared statements.
+* Use parameterized queries.
+* Validate user input.
+* Apply least privilege principles.
+
+---
+
+## Finding 2: Brute Force Attack
+
+Severity: Medium
+
+Description:
+
+The login functionality was tested using Hydra to simulate automated password guessing attacks.
+
+Tool Used:
+
+Hydra
+
+Impact:
+
+* Credential compromise
+* Unauthorized access
+* Account takeover
+
+Evidence:
+
+Apache logs showed repeated login attempts generated by Hydra.
+
+[Insert Hydra Screenshot Here]
+
+[Insert Apache Log Screenshot Here]
+
+Mitigation:
+
+* Multi-Factor Authentication (MFA)
+* Account lockout mechanisms
+* Password complexity requirements
+* Login rate limiting
+
+---
+
+## Finding 3: Cross-Site Scripting (XSS)
+
+Severity: Medium
+
+Description:
+
+The application accepted malicious JavaScript input and executed it in the browser.
+
+Payload Used:
+
+<script>alert('XSS')</script>
+
+Impact:
+
+* Session hijacking
+* Client-side code execution
+* User impersonation
+
+Evidence:
+
+[Insert XSS Screenshot Here]
+
+Mitigation:
+
+* Input validation
+* Output encoding
+* Content Security Policy (CSP)
+* Secure coding practices
+
+---
+
+## Finding 4: Information Disclosure
+
+Severity: Low
+
+Description:
+
+Reconnaissance activities revealed server information including web server version details.
+
+Tools Used:
+
+* Nmap
+* Nikto
+
+Impact:
+
+* Assists attackers in fingerprinting systems
+* Helps attackers identify known vulnerabilities
+
+Evidence:
+
+[Insert Nikto Screenshot Here]
+
+Mitigation:
+
+* Remove version banners
+* Harden server configuration
+* Minimize exposed information
+
+---
+
+# 8. Incident Response Simulation
+
+A simulated security incident was conducted based on the identified attack activities.
+
+## Detection
+
+The attack was detected through Apache access logs.
+
+Indicators:
+
+* Multiple login attempts
+* Suspicious SQL Injection payloads
+* XSS payload submissions
+* Hydra User-Agent strings
+
+Evidence:
+
+[Insert Log Screenshot Here]
+
+---
+
+## Analysis
+
+The security team analyzed the attack patterns and identified the source of the requests.
+
+Findings:
+
+* Automated brute-force attempts
+* SQL Injection exploitation attempts
+* XSS payload execution
+
+---
+
+## Containment
+
+Containment actions included:
+
+* Reviewing suspicious IP activity
+* Restricting unauthorized access
+* Planning IP-based blocking
+* Increasing security controls
+
+---
+
+## Eradication
+
+The following remediation actions were recommended:
+
+* Secure authentication mechanisms
+* Prepared statements for database queries
+* Input validation and sanitization
+* Secure coding practices
+
+---
+
+## Recovery
+
+Recovery activities included:
+
+* Verification of application functionality
+* Service validation
+* Continuous monitoring of logs
+
+---
+
+## Lessons Learned
+
+* Logging is essential for incident detection.
+* Weak passwords increase security risk.
+* Input validation prevents many common attacks.
+* Continuous monitoring improves security posture.
+
+---
+
+# 9. Mitigation Recommendations
+
+1. Implement prepared statements.
+2. Enable Multi-Factor Authentication.
+3. Enforce strong password policies.
+4. Apply input validation.
+5. Implement output encoding.
+6. Configure Content Security Policy.
+7. Restrict information disclosure.
+8. Continuously monitor logs.
+9. Conduct regular security assessments.
+10. Apply secure coding practices.
+
+---
+
+# 10. Conclusion
+
+This project successfully demonstrated a complete web application vulnerability assessment and incident response simulation using DVWA. Multiple vulnerabilities including SQL Injection, Brute Force Authentication Weaknesses, Cross-Site Scripting, and Information Disclosure were identified and analyzed. Apache access logs provided valuable evidence for attack detection and incident analysis. Appropriate mitigation strategies were proposed to reduce risk and improve application security. The project provided practical experience in vulnerability assessment, attack detection, log analysis, and incident response procedures.
+
+---
+
+# References
+
+1. OWASP Top 10
+2. DVWA Documentation
+3. Nmap Documentation
+4. Hydra Documentation
+5. Nikto Documentation
+6. Apache HTTP Server Documentation
+7. MariaDB Documentation
